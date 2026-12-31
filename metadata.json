@@ -1,0 +1,6 @@
+{
+  "name": "শুচি & মাহী — আমাদের বিয়ের নিমন্ত্রণ",
+  "description": "Digital wedding invitation for Suchi & Mahi with an integrated interactive venue map section.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
