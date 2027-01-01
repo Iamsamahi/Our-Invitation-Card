@@ -233,9 +233,9 @@ export default function App() {
             {utilityBar}
             <p className="eyebrow">{t.invite}</p>
             <div className="seal" aria-hidden="true">
-              <span>ম</span>
+              <span>{lang === 'bn' ? 'ম' : 'M'}</span>
               <i>♥</i>
-              <span>শ</span>
+              <span>{lang === 'bn' ? 'শ' : 'S'}</span>
             </div>
             <Alpona className="alpona cover-alpona" />
             <p className="cover-kicker">{t.bism}</p>
