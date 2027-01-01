@@ -80,7 +80,7 @@ export default function App() {
   const looperRef = useRef<SeamlessAudioLooper | null>(null);
 
   const t = TRANSLATIONS[lang];
-  const coupleNames = `${WEDDING_CONFIG.bride[lang]} ${lang === 'bn' ? 'ও' : '&'} ${WEDDING_CONFIG.groom[lang]}`;
+  const coupleNames = `${WEDDING_CONFIG.groom[lang]} ${lang === 'bn' ? 'ও' : '&'} ${WEDDING_CONFIG.bride[lang]}`;
   const formattedWeddingDate = formatFullDay(WEDDING_CONFIG.weddingDate, lang);
 
   useEffect(() => {
@@ -238,9 +238,9 @@ export default function App() {
             {utilityBar}
             <p className="eyebrow">{t.invite}</p>
             <div className="seal" aria-hidden="true">
-              <span>শ</span>
-              <i>♥</i>
               <span>ম</span>
+              <i>♥</i>
+              <span>শ</span>
             </div>
             <Alpona className="alpona cover-alpona" />
             <p className="cover-kicker">{t.bism}</p>

@@ -64,7 +64,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     bism: 'বিসমিল্লাহির রাহমানির রাহিম',
     we: 'আমাদের শুভ পরিণয়ের আনন্দঘন মুহূর্তে',
     fam: 'দুই পরিবারের পক্ষ থেকে',
-    familyTitle: 'পরিবারের পরিচয়',
+    familyTitle: 'আমাদের পরিচয়',
     countKicker: 'শুভ দিনের অপেক্ষায়',
     left: 'আর মাত্র',
     u: ['দিন', 'ঘণ্টা', 'মিনিট', 'সেকেন্ড'],
