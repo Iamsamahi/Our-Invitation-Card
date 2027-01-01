@@ -1,8 +1,6 @@
 export type Language = 'bn' | 'en';
 
 export interface Translations {
-  playMusic: string;
-  pauseMusic: string;
   invite: string;
   open: string;
   tap: string;
@@ -56,8 +54,6 @@ export interface Translations {
 // Existing keys preserved verbatim from Iamsamahi/mahi-suchi-wedding. js/i18n.js.
 export const TRANSLATIONS: Record<Language, Translations> = {
   bn: {
-    playMusic: 'সুর চালু করুন',
-    pauseMusic: 'সুর থামান',
     invite: 'সাদর নিমন্ত্রণ',
     open: 'নিমন্ত্রণপত্র খুলুন',
     tap: 'ভালোবাসা দিয়ে তৈরি এই নিমন্ত্রণটি খুলতে স্পর্শ করুন',
@@ -109,8 +105,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     mapPrivacyNote: 'মানচিত্র ও ঠিকানা Google Maps-এর মাধ্যমে প্রদর্শিত।',
   },
   en: {
-    playMusic: 'Play music',
-    pauseMusic: 'Pause music',
     invite: 'A heartfelt invitation',
     open: 'Open your invitation',
     tap: 'Tap to open this invitation, made with love',

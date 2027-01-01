@@ -68,7 +68,6 @@ export default function App() {
   const [opened, setOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
-  const [musicOn, setMusicOn] = useState(false);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
 
   const [events, setEvents] = useState<WeddingEvent[]>(WEDDING_CONFIG.events);
@@ -100,10 +99,7 @@ export default function App() {
 
   useEffect(() => {
     if (!WEDDING_CONFIG.musicSrc) return;
-    const looper = new SeamlessAudioLooper(
-      WEDDING_CONFIG.musicSrc,
-      (playing) => setMusicOn(playing),
-    );
+    const looper = new SeamlessAudioLooper(WEDDING_CONFIG.musicSrc, () => {});
     looperRef.current = looper;
 
     const handleVisibility = () => {
@@ -118,9 +114,13 @@ export default function App() {
     };
   }, []);
 
-  const toggleMusic = useCallback(() => {
-    looperRef.current?.toggle();
-  }, []);
+  // If the music could not start on opening, the next tap tries again.
+  useEffect(() => {
+    if (!opened) return;
+    const retry = () => void looperRef.current?.play();
+    document.addEventListener('click', retry);
+    return () => document.removeEventListener('click', retry);
+  }, [opened]);
 
   const switchLanguage = useCallback(() => {
     const next: Language = lang === 'bn' ? 'en' : 'bn';
@@ -137,6 +137,8 @@ export default function App() {
 
   const openInvitation = useCallback(() => {
     if (opened || isOpening) return;
+    // Browsers only allow sound to start from a tap, so start it right here.
+    void looperRef.current?.play();
     if (prefersCalm()) {
       setOpened(true);
       window.scrollTo({top: 0, behavior: 'instant'});
@@ -198,13 +200,6 @@ export default function App() {
         onClick={switchLanguage}
         aria-label={lang === 'bn' ? 'ভাষা পরিবর্তন করুন' : 'Switch language'}>
         {lang === 'bn' ? 'EN' : 'বাং'}
-      </button>
-      <button
-        type="button"
-        onClick={toggleMusic}
-        aria-label={musicOn ? t.pauseMusic : t.playMusic}
-        aria-pressed={musicOn}>
-        {musicOn ? 'Ⅱ' : '♫'}
       </button>
     </div>
   );
